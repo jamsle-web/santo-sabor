@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santo Sabor Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <nav class="topbar">
+    <div class="brand-pill">
+      <i class="fas fa-anchor"></i>
+      <span>Santo Sabor</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#gallery">Galería</a></li>
+      <li><a href="#order">Orden</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+    <button id="cart-toggle" class="btn glass cart-toggle" type="button">
+      <i class="fas fa-shopping-basket"></i>
+      Carrito <span id="cart-count">0</span>
+    </button>
+  </nav>
+  <div class="hero-content">
+    <h1 class="hero-title" aria-label="Santo Sabor Restaurant">
+      <span class="hero-title-word hero-title-word--front">Santo</span>
+      <span class="hero-title-word hero-title-word--accent">Sabor</span>
+      <span class="hero-title-word hero-title-word--front">Restaurant</span>
+    </h1>
+    <p class="hero-copy">El verdadero sazón dominicano que alegra tu día con especialidades de la costa preparadas con ingredientes frescos.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn glass"><i class="fas fa-utensils"></i> Ver Menú</a>
+      <button id="theme-toggle" class="btn glass secondary theme-toggle" type="button" aria-label="Cambiar tema">
+        <i class="fas fa-moon"></i>
+        <span class="theme-label">Oscuro</span>
+      </button>
+      <a href="#order" class="btn glass secondary cool-pay"><i class="fas fa-credit-card"></i> Pagar ahora</a>
+    </div>
+  </div>
+</header>
+
+<div id="cart-overlay" class="cart-overlay"></div>
+<aside id="cart-panel" class="cart-panel" aria-label="Carrito de compra">
+  <div class="cart-panel-header">
+    <h3><i class="fas fa-shopping-basket"></i> Tu carrito</h3>
+    <button id="cart-close" class="icon-btn" type="button" aria-label="Cerrar carrito">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="payment-box">
+      <h4>Método de pago</h4>
+      <div class="payment-options">
+        <label class="payment-option">
+          <input type="radio" name="payment-method" value="efectivo" checked>
+          <span><i class="fas fa-money-bill-wave"></i> Efectivo</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment-method" value="tarjeta">
+          <span><i class="fas fa-credit-card"></i> Tarjeta</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="payment-method" value="transferencia">
+          <span><i class="fas fa-mobile-screen"></i> Transferencia</span>
+        </label>
+      </div>
+    </div>
+    <div class="cart-total">Total: <span id="cart-total">RD$ 0</span></div>
+    <button id="checkout-btn" class="btn order-btn" type="button">Pagar ahora</button>
+  </div>
+</aside>
+
+<section id="menu" class="section-menu">
+  <div class="container">
+    <div class="section-header">
+      <h2>Menú</h2>
+      <p class="section-intro">Nuestras opciones están organizadas en rangos claros para que elijas el mejor plato de mariscos según tu gusto.</p>
+    </div>
+    <div class="menu-list"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>Sobre Nosotros</h2>
+    <p>En Santo Sabor Restaurant fusionamos la tradición dominicana con presentación moderna. Cada plato está diseñado para destacar sabores tropicales, texturas frescas y una experiencia visual contemporánea. Nuestro equipo trabaja con ingredientes locales para entregar un menú elegante y sabroso, ideal para clientes exigentes.</p>
+    <div class="stats">
+      <div class="stat">
+        <h3>10+</h3>
+        <p>Años de Experiencia</p>
+      </div>
+      <div class="stat">
+        <h3>5000+</h3>
+        <p>Clientes Satisfechos</p>
+      </div>
+      <div class="stat">
+        <h3>50+</h3>
+        <p>Platos Especiales</p>
+      </div>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon-bubble"><i class="fas fa-fish"></i></div>
+        <h3>Fresco</h3>
+        <p>Mariscos capturados diariamente de las costas dominicanas</p>
+      </div>
+      <div class="feature">
+        <div class="icon-bubble"><i class="fas fa-utensils"></i></div>
+        <h3>Auténtico</h3>
+        <p>Recetas tradicionales dominicanas con toques modernos</p>
+      </div>
+      <div class="feature">
+        <div class="icon-bubble"><i class="fas fa-heart"></i></div>
+        <h3>Con Pasión</h3>
+        <p>Cada plato preparado con amor y dedicación</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="testimonial-slider">
+      <div class="testimonial">
+        <p>"¡Los mejores mariscos que he probado! El servicio es excelente y los precios son justos."</p>
+        <cite>- María González</cite>
+      </div>
+      <div class="testimonial">
+        <p>"Vengo aquí todos los fines de semana. La langosta está increíblemente fresca."</p>
+        <cite>- Carlos Rodríguez</cite>
+      </div>
+      <div class="testimonial">
+        <p>"Ambiente acogedor y comida deliciosa. Recomiendo el combo tradicional."</p>
+        <cite>- Ana Pérez</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Galería de Platos</h2>
+      <p class="section-intro">Disfruta de nuestra selección de platos con precios claros y presentación premium.</p>
+    </div>
+    <div class="gallery-grid"></div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="container">
+    <h2>Ordena tu pedido</h2>
+    <p>Tu carrito listo, solo completa tus datos y elige cómo quieres pagar.</p>
+    <div class="order-layout">
+      <div class="order-summary-card">
+        <h3><i class="fas fa-receipt"></i> Resumen del pedido</h3>
+        <div id="checkout-summary"></div>
+      </div>
+      <div class="payment-gateway-card">
+        <h3><i class="fas fa-shield-alt"></i> Pasarela de pago</h3>
+        <p>Procesa tu pago de forma segura y confirma tu pedido al instante.</p>
+        <div class="payment-card-form">
+          <label for="cardName">Nombre en la tarjeta</label>
+          <input id="cardName" name="cardName" type="text" placeholder="Juan Pérez" required>
+          <label for="cardNumber">Número de tarjeta</label>
+          <input id="cardNumber" name="cardNumber" inputmode="numeric" pattern="[0-9 ]{13,19}" placeholder="4242 4242 4242 4242" required>
+          <div class="form-row-inline">
+            <div>
+              <label for="cardExpiry">Vencimiento</label>
+              <input id="cardExpiry" name="cardExpiry" type="text" placeholder="MM/AA" required>
+            </div>
+            <div>
+              <label for="cardCvv">CVV</label>
+              <input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" placeholder="123" required>
+            </div>
+          </div>
+          <button id="pay-now" class="btn cool-pay" type="button"><i class="fas fa-lock"></i> Procesar pago</button>
+          <p id="gateway-message" class="gateway-message"></p>
+        </div>
+      </div>
+      <form id="orderForm" class="order-form">
+        <div class="form-row">
+          <label for="orderName">Nombre</label>
+          <input id="orderName" name="name" type="text" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-row">
+          <label for="orderPhone">Teléfono</label>
+          <input id="orderPhone" name="phone" type="tel" placeholder="809-000-0000" required>
+        </div>
+        <div class="form-row">
+          <label for="orderAddress">Dirección</label>
+          <input id="orderAddress" name="address" type="text" placeholder="Dirección de entrega">
+        </div>
+        <div class="form-row full-width">
+          <label for="orderNote">Notas adicionales</label>
+          <textarea id="orderNote" name="note" rows="4" placeholder="Ej. Sin picante, extra limón..."></textarea>
+        </div>
+        <div class="form-row full-width">
+          <label>Método de pago</label>
+          <div class="payment-pills">
+            <label class="payment-pill">
+              <input type="radio" name="paymentMethod" value="efectivo" checked>
+              <span><i class="fas fa-money-bill-wave"></i> Efectivo</span>
+            </label>
+            <label class="payment-pill">
+              <input type="radio" name="paymentMethod" value="tarjeta">
+              <span><i class="fas fa-credit-card"></i> Tarjeta</span>
+            </label>
+            <label class="payment-pill">
+              <input type="radio" name="paymentMethod" value="transferencia">
+              <span><i class="fas fa-mobile-screen"></i> Transferencia</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn order-btn cool-submit-btn">Enviar pedidos</button>
+        <p class="order-message"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2>Contacto</h2>
+    <div class="contact-info">
+      <div class="info">
+        <i class="fas fa-map-marker-alt"></i>
+        <p>Santo Domingo Este</p>
+      </div>
+      <div class="info">
+        <i class="fas fa-phone"></i>
+        <p>+1 (809) 000-0000</p>
+      </div>
+      <div class="info">
+        <i class="fas fa-clock"></i>
+        <p>Lun-Dom: 12:00 PM - 10:00 PM</p>
+      </div>
+    </div>
+    <a href="https://wa.me/18090000000" class="btn whatsapp">
+      <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Santo Sabor Restaurant. Todos los derechos reservados.</p>
+</footer>
+
+<script src="scripts/utils.js"></script>
+<script src="scripts/theme.js"></script>
+<script src="scripts/language.js"></script>
+<script src="scripts/cart.js"></script>
+<script src="scripts/menu.js"></script>
+<script src="scripts/gallery.js"></script>
+<script src="scripts/app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
