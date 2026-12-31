@@ -1,267 +1,833 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Santo Sabor Restaurant</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#20251b">
+
+  <title>Santo Sabor — Gastronomía con identidad</title>
+
+  <meta name="description" content="Descubre Santo Sabor: gastronomía dominicana, mariscos frescos y una experiencia culinaria excepcional en Santo Domingo Este.">
+
+  <meta name="keywords" content="Santo Sabor, restaurante dominicano, mariscos, gastronomía, Santo Domingo Este">
+  <meta name="author" content="Santo Sabor Restaurant">
+
+  <meta property="og:title" content="Santo Sabor — Gastronomía con identidad">
+  <meta property="og:description" content="El auténtico sabor dominicano en una experiencia gastronómica especial.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="hero">
-  <div class="hero-overlay"></div>
-  <nav class="topbar">
-    <div class="brand-pill">
-      <i class="fas fa-anchor"></i>
-      <span>Santo Sabor</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="#menu">Menú</a></li>
-      <li><a href="#about">Nosotros</a></li>
-      <li><a href="#gallery">Galería</a></li>
-      <li><a href="#order">Orden</a></li>
-      <li><a href="#contact">Contacto</a></li>
-    </ul>
-    <button id="cart-toggle" class="btn glass cart-toggle" type="button">
-      <i class="fas fa-shopping-basket"></i>
-      Carrito <span id="cart-count">0</span>
-    </button>
-  </nav>
-  <div class="hero-content">
-    <h1 class="hero-title" aria-label="Santo Sabor Restaurant">
-      <span class="hero-title-word hero-title-word--front">Santo</span>
-      <span class="hero-title-word hero-title-word--accent">Sabor</span>
-      <span class="hero-title-word hero-title-word--front">Restaurant</span>
-    </h1>
-    <p class="hero-copy">El verdadero sazón dominicano que alegra tu día con especialidades de la costa preparadas con ingredientes frescos.</p>
-    <div class="hero-actions">
-      <a href="#menu" class="btn glass"><i class="fas fa-utensils"></i> Ver Menú</a>
-      <button id="theme-toggle" class="btn glass secondary theme-toggle" type="button" aria-label="Cambiar tema">
-        <i class="fas fa-moon"></i>
-        <span class="theme-label">Oscuro</span>
+  <!-- ==========================================
+       HEADER / HERO
+  =========================================== -->
+
+  <header class="hero" id="inicio">
+
+    <div class="hero-overlay"></div>
+
+    <nav class="topbar">
+
+      <a href="#inicio" class="brand-pill" aria-label="Santo Sabor - Inicio">
+        <i class="fas fa-anchor"></i>
+        <span>Santo Sabor<span class="brand-dot">.</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#gallery">Galería</a></li>
+        <li><a href="#order">Pedidos</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+
+      <button
+        id="cart-toggle"
+        class="btn glass cart-toggle"
+        type="button"
+        aria-label="Abrir carrito"
+      >
+        <i class="fas fa-shopping-basket"></i>
+        <span>Carrito</span>
+        <span id="cart-count">0</span>
       </button>
-      <a href="#order" class="btn glass secondary cool-pay"><i class="fas fa-credit-card"></i> Pagar ahora</a>
-    </div>
-  </div>
-</header>
 
-<div id="cart-overlay" class="cart-overlay"></div>
-<aside id="cart-panel" class="cart-panel" aria-label="Carrito de compra">
-  <div class="cart-panel-header">
-    <h3><i class="fas fa-shopping-basket"></i> Tu carrito</h3>
-    <button id="cart-close" class="icon-btn" type="button" aria-label="Cerrar carrito">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-  <div id="cart-items" class="cart-items"></div>
-  <div class="cart-footer">
-    <div class="payment-box">
-      <h4>Método de pago</h4>
-      <div class="payment-options">
-        <label class="payment-option">
-          <input type="radio" name="payment-method" value="efectivo" checked>
-          <span><i class="fas fa-money-bill-wave"></i> Efectivo</span>
-        </label>
-        <label class="payment-option">
-          <input type="radio" name="payment-method" value="tarjeta">
-          <span><i class="fas fa-credit-card"></i> Tarjeta</span>
-        </label>
-        <label class="payment-option">
-          <input type="radio" name="payment-method" value="transferencia">
-          <span><i class="fas fa-mobile-screen"></i> Transferencia</span>
-        </label>
-      </div>
-    </div>
-    <div class="cart-total">Total: <span id="cart-total">RD$ 0</span></div>
-    <button id="checkout-btn" class="btn order-btn" type="button">Pagar ahora</button>
-  </div>
-</aside>
+    </nav>
 
-<section id="menu" class="section-menu">
-  <div class="container">
-    <div class="section-header">
-      <h2>Menú</h2>
-      <p class="section-intro">Nuestras opciones están organizadas en rangos claros para que elijas el mejor plato de mariscos según tu gusto.</p>
-    </div>
-    <div class="menu-list"></div>
-  </div>
-</section>
+    <div class="hero-content">
 
-<section id="about">
-  <div class="container">
-    <h2>Sobre Nosotros</h2>
-    <p>En Santo Sabor Restaurant fusionamos la tradición dominicana con presentación moderna. Cada plato está diseñado para destacar sabores tropicales, texturas frescas y una experiencia visual contemporánea. Nuestro equipo trabaja con ingredientes locales para entregar un menú elegante y sabroso, ideal para clientes exigentes.</p>
-    <div class="stats">
-      <div class="stat">
-        <h3>10+</h3>
-        <p>Años de Experiencia</p>
-      </div>
-      <div class="stat">
-        <h3>5000+</h3>
-        <p>Clientes Satisfechos</p>
-      </div>
-      <div class="stat">
-        <h3>50+</h3>
-        <p>Platos Especiales</p>
-      </div>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <div class="icon-bubble"><i class="fas fa-fish"></i></div>
-        <h3>Fresco</h3>
-        <p>Mariscos capturados diariamente de las costas dominicanas</p>
-      </div>
-      <div class="feature">
-        <div class="icon-bubble"><i class="fas fa-utensils"></i></div>
-        <h3>Auténtico</h3>
-        <p>Recetas tradicionales dominicanas con toques modernos</p>
-      </div>
-      <div class="feature">
-        <div class="icon-bubble"><i class="fas fa-heart"></i></div>
-        <h3>Con Pasión</h3>
-        <p>Cada plato preparado con amor y dedicación</p>
-      </div>
-    </div>
-  </div>
-</section>
+      <span class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        SABORES DEL CARIBE · TRADICIÓN DOMINICANA
+      </span>
 
-<section id="testimonials">
-  <div class="container">
-    <h2>Lo que dicen nuestros clientes</h2>
-    <div class="testimonial-slider">
-      <div class="testimonial">
-        <p>"¡Los mejores mariscos que he probado! El servicio es excelente y los precios son justos."</p>
-        <cite>- María González</cite>
-      </div>
-      <div class="testimonial">
-        <p>"Vengo aquí todos los fines de semana. La langosta está increíblemente fresca."</p>
-        <cite>- Carlos Rodríguez</cite>
-      </div>
-      <div class="testimonial">
-        <p>"Ambiente acogedor y comida deliciosa. Recomiendo el combo tradicional."</p>
-        <cite>- Ana Pérez</cite>
-      </div>
-    </div>
-  </div>
-</section>
+      <h1 class="hero-title" aria-label="Santo Sabor Restaurant">
+        <span class="hero-title-word hero-title-word--front">Santo</span>
+        <span class="hero-title-word hero-title-word--accent">Sabor</span>
+        <span class="hero-title-word hero-title-word--front">Restaurant</span>
+      </h1>
 
-<section id="gallery" class="gallery-section">
-  <div class="container">
-    <div class="section-header">
-      <h2>Galería de Platos</h2>
-      <p class="section-intro">Disfruta de nuestra selección de platos con precios claros y presentación premium.</p>
-    </div>
-    <div class="gallery-grid"></div>
-  </div>
-</section>
+      <p class="hero-copy">
+        El verdadero sazón dominicano que alegra tu día.
+        Especialidades de la costa, ingredientes frescos
+        y una experiencia que despierta los sentidos.
+      </p>
 
-<section id="order">
-  <div class="container">
-    <h2>Ordena tu pedido</h2>
-    <p>Tu carrito listo, solo completa tus datos y elige cómo quieres pagar.</p>
-    <div class="order-layout">
-      <div class="order-summary-card">
-        <h3><i class="fas fa-receipt"></i> Resumen del pedido</h3>
-        <div id="checkout-summary"></div>
-      </div>
-      <div class="payment-gateway-card">
-        <h3><i class="fas fa-shield-alt"></i> Pasarela de pago</h3>
-        <p>Procesa tu pago de forma segura y confirma tu pedido al instante.</p>
-        <div class="payment-card-form">
-          <label for="cardName">Nombre en la tarjeta</label>
-          <input id="cardName" name="cardName" type="text" placeholder="Juan Pérez" required>
-          <label for="cardNumber">Número de tarjeta</label>
-          <input id="cardNumber" name="cardNumber" inputmode="numeric" pattern="[0-9 ]{13,19}" placeholder="4242 4242 4242 4242" required>
-          <div class="form-row-inline">
-            <div>
-              <label for="cardExpiry">Vencimiento</label>
-              <input id="cardExpiry" name="cardExpiry" type="text" placeholder="MM/AA" required>
-            </div>
-            <div>
-              <label for="cardCvv">CVV</label>
-              <input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" placeholder="123" required>
-            </div>
-          </div>
-          <button id="pay-now" class="btn cool-pay" type="button"><i class="fas fa-lock"></i> Procesar pago</button>
-          <p id="gateway-message" class="gateway-message"></p>
-        </div>
-      </div>
-      <form id="orderForm" class="order-form">
-        <div class="form-row">
-          <label for="orderName">Nombre</label>
-          <input id="orderName" name="name" type="text" placeholder="Tu nombre" required>
-        </div>
-        <div class="form-row">
-          <label for="orderPhone">Teléfono</label>
-          <input id="orderPhone" name="phone" type="tel" placeholder="809-000-0000" required>
-        </div>
-        <div class="form-row">
-          <label for="orderAddress">Dirección</label>
-          <input id="orderAddress" name="address" type="text" placeholder="Dirección de entrega">
-        </div>
-        <div class="form-row full-width">
-          <label for="orderNote">Notas adicionales</label>
-          <textarea id="orderNote" name="note" rows="4" placeholder="Ej. Sin picante, extra limón..."></textarea>
-        </div>
-        <div class="form-row full-width">
-          <label>Método de pago</label>
-          <div class="payment-pills">
-            <label class="payment-pill">
-              <input type="radio" name="paymentMethod" value="efectivo" checked>
-              <span><i class="fas fa-money-bill-wave"></i> Efectivo</span>
-            </label>
-            <label class="payment-pill">
-              <input type="radio" name="paymentMethod" value="tarjeta">
-              <span><i class="fas fa-credit-card"></i> Tarjeta</span>
-            </label>
-            <label class="payment-pill">
-              <input type="radio" name="paymentMethod" value="transferencia">
-              <span><i class="fas fa-mobile-screen"></i> Transferencia</span>
-            </label>
-          </div>
-        </div>
-        <button type="submit" class="btn order-btn cool-submit-btn">Enviar pedidos</button>
-        <p class="order-message"></p>
-      </form>
-    </div>
-  </div>
-</section>
+      <div class="hero-actions">
 
-<section id="contact">
-  <div class="container">
-    <h2>Contacto</h2>
-    <div class="contact-info">
-      <div class="info">
-        <i class="fas fa-map-marker-alt"></i>
-        <p>Santo Domingo Este</p>
+        <a href="#menu" class="btn glass">
+          <i class="fas fa-utensils"></i>
+          Explorar menú
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="btn glass secondary theme-toggle"
+          type="button"
+          aria-label="Cambiar tema"
+        >
+          <i class="fas fa-moon"></i>
+          <span class="theme-label">Oscuro</span>
+        </button>
+
+        <a href="#order" class="btn glass secondary cool-pay">
+          <i class="fas fa-arrow-right"></i>
+          Ordenar ahora
+        </a>
+
       </div>
-      <div class="info">
-        <i class="fas fa-phone"></i>
-        <p>+1 (809) 000-0000</p>
+
+      <div class="hero-bottom-note">
+        <span>UNA EXPERIENCIA GASTRONÓMICA</span>
+        <span>01 — 05</span>
       </div>
-      <div class="info">
-        <i class="fas fa-clock"></i>
-        <p>Lun-Dom: 12:00 PM - 10:00 PM</p>
-      </div>
+
     </div>
-    <a href="https://wa.me/18090000000" class="btn whatsapp">
-      <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+
+    <a href="#menu" class="hero-scroll" aria-label="Desplazarse al menú">
+      <span>DESCUBRIR</span>
+      <i class="fas fa-arrow-down"></i>
     </a>
-  </div>
-</section>
 
-<footer>
-  <p>&copy; 2026 Santo Sabor Restaurant. Todos los derechos reservados.</p>
-</footer>
+  </header>
 
-<script src="scripts/utils.js"></script>
-<script src="scripts/theme.js"></script>
-<script src="scripts/language.js"></script>
-<script src="scripts/cart.js"></script>
-<script src="scripts/menu.js"></script>
-<script src="scripts/gallery.js"></script>
-<script src="scripts/app.js"></script>
-<script src="script.js"></script>
+
+  <!-- ==========================================
+       CART OVERLAY
+  =========================================== -->
+
+  <div id="cart-overlay" class="cart-overlay"></div>
+
+  <aside
+    id="cart-panel"
+    class="cart-panel"
+    aria-label="Carrito de compra"
+    aria-modal="true"
+  >
+
+    <div class="cart-panel-header">
+      <h3>
+        <i class="fas fa-shopping-basket"></i>
+        Tu selección
+      </h3>
+
+      <button
+        id="cart-close"
+        class="icon-btn"
+        type="button"
+        aria-label="Cerrar carrito"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+
+      <div class="payment-box">
+        <h4>Método de pago</h4>
+
+        <div class="payment-options">
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="payment-method"
+              value="efectivo"
+              checked
+            >
+            <span>
+              <i class="fas fa-money-bill-wave"></i>
+              Efectivo
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="payment-method"
+              value="tarjeta"
+            >
+            <span>
+              <i class="fas fa-credit-card"></i>
+              Tarjeta
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input
+              type="radio"
+              name="payment-method"
+              value="transferencia"
+            >
+            <span>
+              <i class="fas fa-mobile-screen"></i>
+              Transferencia
+            </span>
+          </label>
+
+        </div>
+      </div>
+
+      <div class="cart-total">
+        Total:
+        <span id="cart-total">RD$ 0</span>
+      </div>
+
+      <button id="checkout-btn" class="btn order-btn" type="button">
+        Continuar con el pedido
+        <i class="fas fa-arrow-right"></i>
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- ==========================================
+       INTRO / BRAND STORY
+  =========================================== -->
+
+  <section class="brand-intro section" id="about">
+
+    <div class="container">
+
+      <div class="intro-label">
+        <span>01 / NUESTRA ESENCIA</span>
+        <span>EST. SANTO DOMINGO</span>
+      </div>
+
+      <div class="intro-content">
+
+        <div class="intro-heading">
+          <span class="section-eyebrow">SANTO SABOR RESTAURANT</span>
+
+          <h2>
+            El arte de compartir.
+            <em>La pasión por nuestra tierra.</em>
+          </h2>
+        </div>
+
+        <div class="intro-description">
+          <p>
+            En Santo Sabor celebramos la riqueza de la gastronomía
+            dominicana. Nuestra cocina combina ingredientes frescos,
+            recetas llenas de tradición y una presentación contemporánea.
+          </p>
+
+          <a href="#contact" class="text-link">
+            Conoce nuestra esencia
+            <i class="fas fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <h3>10+</h3>
+          <p>Años de experiencia</p>
+        </div>
+
+        <div class="stat">
+          <h3>5000+</h3>
+          <p>Clientes satisfechos</p>
+        </div>
+
+        <div class="stat">
+          <h3>50+</h3>
+          <p>Especialidades</p>
+        </div>
+
+      </div>
+
+      <div class="features">
+
+        <div class="feature">
+          <div class="icon-bubble">
+            <i class="fas fa-fish"></i>
+          </div>
+          <h3>Frescura natural</h3>
+          <p>
+            Ingredientes seleccionados para conservar
+            la esencia de cada preparación.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon-bubble">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3>Tradición auténtica</h3>
+          <p>
+            Sabores dominicanos con una interpretación
+            gastronómica contemporánea.
+          </p>
+        </div>
+
+        <div class="feature">
+          <div class="icon-bubble">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Hecho con pasión</h3>
+          <p>
+            Cada detalle importa. Cada plato cuenta
+            una historia.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       MENU
+  =========================================== -->
+
+  <section id="menu" class="section-menu">
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <div class="section-index">
+          <span>02 / NUESTRA COCINA</span>
+        </div>
+
+        <div class="section-heading-content">
+
+          <span class="section-eyebrow">UNA SELECCIÓN ESPECIAL</span>
+
+          <h2>
+            Sabores que
+            <em>merecen ser recordados.</em>
+          </h2>
+
+          <p class="section-intro">
+            Desde las profundidades del mar hasta nuestra mesa.
+            Descubre una selección de especialidades preparadas
+            para disfrutar sin prisa.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="menu-list"></div>
+
+      <div class="menu-footer">
+        <span>CALIDAD · FRESCURA · TRADICIÓN</span>
+        <a href="#order" class="text-link">
+          Realizar un pedido
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       TESTIMONIALS
+  =========================================== -->
+
+  <section id="testimonials" class="testimonials-section">
+
+    <div class="container">
+
+      <div class="testimonial-heading">
+        <span class="section-eyebrow">EXPERIENCIAS QUE NOS INSPIRAN</span>
+
+        <h2>
+          El sabor se disfruta.
+          <em>Los recuerdos permanecen.</em>
+        </h2>
+      </div>
+
+      <div class="testimonial-slider">
+
+        <div class="testimonial">
+          <span class="testimonial-quote">“</span>
+          <p>
+            ¡Los mejores mariscos que he probado!
+            El servicio es excelente y los precios son justos.
+          </p>
+          <cite>María González</cite>
+        </div>
+
+        <div class="testimonial">
+          <span class="testimonial-quote">“</span>
+          <p>
+            Vengo aquí todos los fines de semana.
+            La langosta está increíblemente fresca.
+          </p>
+          <cite>Carlos Rodríguez</cite>
+        </div>
+
+        <div class="testimonial">
+          <span class="testimonial-quote">“</span>
+          <p>
+            Ambiente acogedor y comida deliciosa.
+            Recomiendo el combo tradicional.
+          </p>
+          <cite>Ana Pérez</cite>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       GALLERY
+  =========================================== -->
+
+  <section id="gallery" class="gallery-section">
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <div class="section-index">
+          <span>03 / GALERÍA</span>
+        </div>
+
+        <div class="section-heading-content">
+
+          <span class="section-eyebrow">EL UNIVERSO SANTO SABOR</span>
+
+          <h2>
+            Una experiencia
+            <em>para todos los sentidos.</em>
+          </h2>
+
+          <p class="section-intro">
+            Cada ingrediente, cada textura y cada presentación
+            forman parte de nuestra identidad.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="gallery-grid"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       ORDER / CHECKOUT
+  =========================================== -->
+
+  <section id="order" class="order-section">
+
+    <div class="container">
+
+      <div class="section-header">
+
+        <div class="section-index">
+          <span>04 / TU PEDIDO</span>
+        </div>
+
+        <div class="section-heading-content">
+          <span class="section-eyebrow">UNA EXPERIENCIA A TU MEDIDA</span>
+
+          <h2>
+            Tu mesa está
+            <em>a un pedido de distancia.</em>
+          </h2>
+
+          <p class="section-intro">
+            Revisa tu selección, completa tus datos
+            y prepara tu pedido.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="order-layout">
+
+        <div class="order-summary-card">
+
+          <h3>
+            <i class="fas fa-receipt"></i>
+            Resumen del pedido
+          </h3>
+
+          <div id="checkout-summary"></div>
+
+        </div>
+
+
+        <div class="payment-gateway-card">
+
+          <h3>
+            <i class="fas fa-shield-alt"></i>
+            Información de pago
+          </h3>
+
+          <p>
+            Selecciona tu método de pago al confirmar tu pedido.
+          </p>
+
+          <div class="payment-card-form">
+
+            <label for="cardName">Nombre en la tarjeta</label>
+
+            <input
+              id="cardName"
+              name="cardName"
+              type="text"
+              autocomplete="cc-name"
+              placeholder="Nombre del titular"
+            >
+
+            <label for="cardNumber">Número de tarjeta</label>
+
+            <input
+              id="cardNumber"
+              name="cardNumber"
+              inputmode="numeric"
+              autocomplete="cc-number"
+              pattern="[0-9 ]{13,19}"
+              placeholder="Número de tarjeta"
+            >
+
+            <div class="form-row-inline">
+
+              <div>
+                <label for="cardExpiry">Vencimiento</label>
+                <input
+                  id="cardExpiry"
+                  name="cardExpiry"
+                  type="text"
+                  autocomplete="cc-exp"
+                  placeholder="MM/AA"
+                >
+              </div>
+
+              <div>
+                <label for="cardCvv">CVV</label>
+                <input
+                  id="cardCvv"
+                  name="cardCvv"
+                  type="password"
+                  autocomplete="cc-csc"
+                  inputmode="numeric"
+                  placeholder="CVV"
+                >
+              </div>
+
+            </div>
+
+            <button id="pay-now" class="btn cool-pay" type="button">
+              <i class="fas fa-lock"></i>
+              Procesar pago
+            </button>
+
+            <p id="gateway-message" class="gateway-message"></p>
+
+            <p class="payment-security-note">
+              La información de tarjeta solo debe procesarse
+              mediante una pasarela de pago certificada.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <form id="orderForm" class="order-form">
+
+          <div class="form-heading">
+            <span class="section-eyebrow">DATOS DEL CLIENTE</span>
+            <h3>Completa tu información</h3>
+          </div>
+
+          <div class="form-row">
+
+            <label for="orderName">Nombre completo</label>
+
+            <input
+              id="orderName"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              required
+            >
+
+          </div>
+
+          <div class="form-row">
+
+            <label for="orderPhone">Teléfono</label>
+
+            <input
+              id="orderPhone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              placeholder="809-000-0000"
+              required
+            >
+
+          </div>
+
+          <div class="form-row">
+
+            <label for="orderAddress">Dirección de entrega</label>
+
+            <input
+              id="orderAddress"
+              name="address"
+              type="text"
+              autocomplete="street-address"
+              placeholder="Tu dirección"
+            >
+
+          </div>
+
+          <div class="form-row full-width">
+
+            <label for="orderNote">Notas adicionales</label>
+
+            <textarea
+              id="orderNote"
+              name="note"
+              rows="4"
+              placeholder="Preferencias o indicaciones especiales..."
+            ></textarea>
+
+          </div>
+
+          <div class="form-row full-width">
+
+            <label>Método de pago</label>
+
+            <div class="payment-pills">
+
+              <label class="payment-pill">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="efectivo"
+                  checked
+                >
+                <span>
+                  <i class="fas fa-money-bill-wave"></i>
+                  Efectivo
+                </span>
+              </label>
+
+              <label class="payment-pill">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="tarjeta"
+                >
+                <span>
+                  <i class="fas fa-credit-card"></i>
+                  Tarjeta
+                </span>
+              </label>
+
+              <label class="payment-pill">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="transferencia"
+                >
+                <span>
+                  <i class="fas fa-mobile-screen"></i>
+                  Transferencia
+                </span>
+              </label>
+
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn order-btn cool-submit-btn">
+            Confirmar pedido
+            <i class="fas fa-arrow-right"></i>
+          </button>
+
+          <p class="order-message"></p>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       CONTACT
+  =========================================== -->
+
+  <section id="contact" class="contact-section">
+
+    <div class="container">
+
+      <div class="contact-content">
+
+        <span class="section-eyebrow">05 / CONTACTO</span>
+
+        <h2>
+          Una buena experiencia
+          <em>comienza con una reserva.</em>
+        </h2>
+
+        <p>
+          Estamos listos para recibirte.
+          Contáctanos y descubre el auténtico sabor de Santo Sabor.
+        </p>
+
+        <a
+          href="https://wa.me/18090000000"
+          class="btn whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fab fa-whatsapp"></i>
+          Ordenar por WhatsApp
+        </a>
+
+      </div>
+
+      <div class="contact-info">
+
+        <div class="info">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <span>UBICACIÓN</span>
+            <p>Santo Domingo Este</p>
+          </div>
+        </div>
+
+        <div class="info">
+          <i class="fas fa-phone"></i>
+          <div>
+            <span>CONTÁCTANOS</span>
+            <p>+1 (809) 000-0000</p>
+          </div>
+        </div>
+
+        <div class="info">
+          <i class="fas fa-clock"></i>
+          <div>
+            <span>HORARIO</span>
+            <p>Lun-Dom: 12:00 PM - 10:00 PM</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <a href="#inicio" class="brand-pill">
+          <i class="fas fa-anchor"></i>
+          <span>Santo Sabor<span class="brand-dot">.</span></span>
+        </a>
+
+        <p>
+          Tradición dominicana.
+          Una experiencia para recordar.
+        </p>
+
+        <a href="#inicio" class="footer-top">
+          VOLVER ARRIBA
+          <i class="fas fa-arrow-up"></i>
+        </a>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p>
+          &copy; <span id="current-year">2026</span>
+          Santo Sabor Restaurant. Todos los derechos reservados.
+        </p>
+
+        <span>HECHO CON IDENTIDAD DOMINICANA.</span>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ==========================================
+       JAVASCRIPT ORIGINAL
+       Mantener el orden de dependencias
+  =========================================== -->
+
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/language.js"></script>
+  <script src="scripts/cart.js"></script>
+  <script src="scripts/menu.js"></script>
+  <script src="scripts/gallery.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="script.js"></script>
+
 </body>
 </html>
